@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>JavaScript Interactive Page</title>
+
+<style>
+
+body{
+    font-family: Arial;
+    text-align:center;
+    padding-top:80px;
+    transition:0.3s;
+}
+
+.container{
+    border:2px solid black;
+    width:300px;
+    margin:auto;
+    padding:20px;
+}
+
+input{
+    padding:8px;
+    width:200px;
+}
+
+button{
+    padding:8px 15px;
+    margin-top:10px;
+}
+
+#box{
+    width:150px;
+    height:150px;
+    background:gray;
+    margin:20px auto;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>JavaScript Event</h2>
+
+<input type="text" id="name" placeholder="Enter your name">
+
+<br><br>
+
+<button onclick="greet()">Submit</button>
+
+<h3 id="result"></h3>
+
+<p id="count">Characters: 0</p>
+
+
+</div>
+
+
+<script>
+
+let input = document.getElementById("name");
+
+input.addEventListener("input", function(){
+
+let text = input.value;
+let len = text.length;
+
+document.getElementById("count").innerText = "Characters: " + len;
+
+if(len >=1 && len <=3){
+document.body.style.backgroundColor = "yellow";
+}
+
+else if(len >=4 && len <=6){
+document.body.style.backgroundColor = "green";
+}
+
+else if(len >6){
+document.body.style.backgroundColor = "blue";
+}
+
+else{
+document.body.style.backgroundColor = "white";
+}
+
+});
+
+
+function greet(){
+
+let name = document.getElementById("name").value;
+
+document.getElementById("result").innerText = "Hello " + name;
+
+}
+
+
+</script>
+
+</body>
+</html>
